@@ -57,10 +57,10 @@ function PolishedChromeKnot() {
   // - Horizontally centered (posX = 0)
   // - Scaled to ~38% of the screen width
   // - Does not sit behind project pills or overlap the FEATURED PROJECTS label
-  const mobileScale = (0.38 * viewport.width) / 3.54;
-  const posX = isMobile ? 0 : isTablet ? 0 : viewport.width * 0.24;
-  const posY = isMobile ? -viewport.height * 0.05 : isTablet ? -viewport.height * 0.16 : -viewport.height * 0.02;
-  const meshScale = isMobile ? mobileScale : isTablet ? 0.32 : 0.55;
+  const mobileScale = (0.32 * viewport.width) / 3.54;
+  const posX = isMobile ? 0 : isTablet ? 0 : viewport.width * 0.25;
+  const posY = isMobile ? -viewport.height * 0.16 : isTablet ? -viewport.height * 0.16 : -viewport.height * 0.01;
+  const meshScale = isMobile ? mobileScale : isTablet ? 0.28 : 0.46;
 
   // Lighter geometry on screens under 768px (40% fewer segments) for smooth mobile performance
   const geometryArgs: [number, number, number, number, number, number] = isMobile

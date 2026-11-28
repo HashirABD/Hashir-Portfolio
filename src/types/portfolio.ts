@@ -27,7 +27,7 @@ export const PROJECTS: Project[] = [
     tags: ["Next.js", "Tailwind CSS", "Web App"],
     status: "Live",
     description:
-      "Audits utility catch up bills against statutory back billing limits so consumers can spot overcharges.",
+      "Checks utility catch up bills against legal limits so people can spot overcharges.",
     liveUrl: "https://billright-zeta.vercel.app/",
     repoUrl: "https://github.com/HashirABD/billright",
     coverImage: "/projects/billright/cover.png",
@@ -48,7 +48,7 @@ export const PROJECTS: Project[] = [
     tags: ["Next.js", "SQLite", "News App"],
     status: "Live",
     description:
-      "Delivers strictly neutral daily briefings on Pakistan politics. Read only demo.",
+      "Daily neutral briefings on Pakistan politics from three news sources. Read only demo.",
     liveUrl: "https://pak-pulse.vercel.app/",
     repoUrl: "https://github.com/HashirABD/pak-pulse",
     coverImage: "/projects/pakpulse/cover.png",
@@ -66,10 +66,10 @@ export const PROJECTS: Project[] = [
     id: "regspectre",
     number: "03",
     title: "RegSpectre",
-    tags: ["SystemVerilog", "C Firmware", "Kiro", "In Progress"],
+    tags: ["SystemVerilog", "C Firmware", "Silicon Verification"],
     status: "In progress",
     description:
-      "A co verification studio that catches write 1 to clear register bugs between SystemVerilog RTL and C firmware drivers. Built with Kiro for Kiroween 2026, still in progress.",
+      "Finds register bugs between SystemVerilog hardware and C firmware. In progress.",
     repoUrl: "https://github.com/HashirABD/regspectre",
     colorTheme: {
       gradient:
@@ -86,7 +86,7 @@ export const PROJECTS: Project[] = [
     tags: ["AI Agent", "Demo"],
     status: "Demo",
     description:
-      "A working AI agent demo for a hospital use case. It books doctor appointments, answers questions about hospital activities and audit reports, and tells donors how to donate.",
+      "A chat assistant for a hospital that answers questions and guides patients and donors.",
     liveUrl: "https://hospital-ai-agent-iota.vercel.app/",
     isDemoOnly: true,
     coverImage: "/projects/hospital/cover.png",
