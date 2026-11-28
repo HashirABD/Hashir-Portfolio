@@ -52,62 +52,65 @@ export function ProjectsSection() {
                   isReverse ? "lg:flex-row-reverse" : "lg:flex-row"
                 } items-center justify-between gap-8 lg:gap-12 p-6 sm:p-8 lg:p-10`}
               >
-                {/* Visual Media Side (Large screenshot, 16/10 aspect ratio, object-top) */}
+                {/* Visual Media Side (screenshot's own aspect ratio, whole screenshot visible with no cropping) */}
                 <div className="w-full lg:w-[58%] shrink-0">
-                  <div className="relative w-full aspect-[16/10] rounded-2xl overflow-hidden border border-white/5 bg-surface/30">
-                    {proj.coverImage ? (
-                      <>
-                        {/* Primary Cover Image */}
-                        <Image
-                          src={proj.coverImage}
-                          alt={proj.imageAlt || `${proj.title} preview`}
-                          fill
-                          sizes="(max-width: 1024px) 100vw, 55vw"
-                          className="object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.02]"
-                          priority={idx < 2}
-                        />
+                  {proj.coverImage && proj.imageWidth && proj.imageHeight ? (
+                    <div
+                      className="relative w-full rounded-2xl overflow-hidden border border-border bg-surface shadow-sm"
+                      style={{ aspectRatio: `${proj.imageWidth} / ${proj.imageHeight}` }}
+                    >
+                      {/* Primary Cover Image: real width & height, w-full h-auto, no object-cover, scale 1.01 max */}
+                      <Image
+                        src={proj.coverImage}
+                        alt={proj.imageAlt || `${proj.title} preview`}
+                        width={proj.imageWidth}
+                        height={proj.imageHeight}
+                        className="w-full h-auto block rounded-2xl transition-transform duration-500 ease-out group-hover:scale-[1.01]"
+                        priority={idx < 2}
+                      />
 
-                        {/* Desktop Hover Second Image (smooth crossfade, hidden on touch devices) */}
-                        {proj.secondImage && (
+                      {/* Desktop Hover Second Image: object-contain on surface colored background */}
+                      {proj.secondImage && (
+                        <div className="absolute inset-0 bg-surface flex items-center justify-center opacity-0 [@media(hover:hover)]:group-hover:opacity-100 transition-all duration-500 ease-in-out pointer-events-none rounded-2xl overflow-hidden">
                           <Image
                             src={proj.secondImage}
                             alt=""
                             aria-hidden="true"
                             fill
                             sizes="(max-width: 1024px) 100vw, 55vw"
-                            className="object-cover object-top opacity-0 [@media(hover:hover)]:group-hover:opacity-100 transition-all duration-500 ease-in-out pointer-events-none group-hover:scale-[1.02]"
+                            className="object-contain transition-transform duration-500 ease-out group-hover:scale-[1.01]"
                           />
-                        )}
-                      </>
-                    ) : (
-                      /* RegSpectre gradient design fallback */
+                        </div>
+                      )}
+                    </div>
+                  ) : (
+                    /* RegSpectre gradient design fallback */
+                    <div
+                      className="relative w-full aspect-[16/10] rounded-2xl p-6 sm:p-8 flex flex-col justify-between overflow-hidden border border-border bg-surface shadow-sm"
+                      style={{ background: proj.colorTheme.gradient }}
+                    >
                       <div
-                        className="w-full h-full p-8 flex flex-col justify-between overflow-hidden relative"
-                        style={{ background: proj.colorTheme.gradient }}
-                      >
-                        <div
-                          className="absolute -top-12 -right-12 w-52 h-52 rounded-full blur-3xl opacity-40 group-hover:scale-125 transition-transform duration-700 pointer-events-none"
-                          style={{ backgroundColor: proj.colorTheme.glow }}
-                        />
-                        <div className="relative z-10 flex items-center justify-between">
-                          <span className="font-mono text-xs font-semibold px-3 py-1 rounded-full bg-black/60 backdrop-blur-md text-white border border-white/10">
-                            {proj.number}
-                          </span>
-                          <span className="font-mono text-[11px] px-2.5 py-1 rounded-full bg-black/60 backdrop-blur-md text-white/80 border border-white/10">
-                            {proj.status}
-                          </span>
-                        </div>
-                        <div className="relative z-10">
-                          <span className="font-mono text-xs uppercase tracking-widest text-[var(--accent)] block mb-1">
-                            Hardware Verification Studio
-                          </span>
-                          <h4 className="font-serif text-3xl sm:text-4xl text-white font-normal">
-                            {proj.title}
-                          </h4>
-                        </div>
+                        className="absolute -top-12 -right-12 w-52 h-52 rounded-full blur-3xl opacity-40 group-hover:scale-[1.01] transition-transform duration-700 pointer-events-none"
+                        style={{ backgroundColor: proj.colorTheme.glow }}
+                      />
+                      <div className="relative z-10 flex items-center justify-between">
+                        <span className="font-mono text-xs font-semibold px-3 py-1 rounded-full bg-black/60 backdrop-blur-md text-white border border-white/10">
+                          {proj.number}
+                        </span>
+                        <span className="font-mono text-[11px] px-2.5 py-1 rounded-full bg-black/60 backdrop-blur-md text-white/80 border border-white/10">
+                          {proj.status}
+                        </span>
                       </div>
-                    )}
-                  </div>
+                      <div className="relative z-10">
+                        <span className="font-mono text-xs uppercase tracking-widest text-[var(--accent)] block mb-1">
+                          Hardware Verification Studio
+                        </span>
+                        <h4 className="font-serif text-3xl sm:text-4xl text-white font-normal">
+                          {proj.title}
+                        </h4>
+                      </div>
+                    </div>
+                  )}
                 </div>
 
                 {/* Text Details Side */}

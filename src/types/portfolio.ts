@@ -11,6 +11,10 @@ export interface Project {
   coverImage?: string;
   secondImage?: string;
   imageAlt?: string;
+  imageWidth?: number;
+  imageHeight?: number;
+  secondWidth?: number;
+  secondHeight?: number;
   colorTheme: {
     gradient: string;
     glow: string;
@@ -33,6 +37,10 @@ export const PROJECTS: Project[] = [
     coverImage: "/projects/billright/cover.png",
     secondImage: "/projects/billright/second.png",
     imageAlt: "BillRight utility catch up bills audit web app interface",
+    imageWidth: 1873,
+    imageHeight: 783,
+    secondWidth: 1888,
+    secondHeight: 693,
     colorTheme: {
       gradient:
         "radial-gradient(circle at 65% 45%, rgba(255, 255, 255, 0.05) 0%, rgba(20, 20, 22, 0.85) 45%, rgba(10, 10, 11, 0.98) 80%)",
@@ -54,6 +62,10 @@ export const PROJECTS: Project[] = [
     coverImage: "/projects/pakpulse/cover.png",
     secondImage: "/projects/pakpulse/second.png",
     imageAlt: "Pak-Pulse neutral daily news briefings interface",
+    imageWidth: 1920,
+    imageHeight: 848,
+    secondWidth: 1920,
+    secondHeight: 854,
     colorTheme: {
       gradient:
         "radial-gradient(circle at 70% 40%, rgba(255, 255, 255, 0.05) 0%, rgba(22, 22, 25, 0.85) 45%, rgba(10, 10, 11, 0.98) 80%)",
@@ -92,6 +104,10 @@ export const PROJECTS: Project[] = [
     coverImage: "/projects/hospital/cover.png",
     secondImage: "/projects/hospital/second.png",
     imageAlt: "Hospital AI agent chat demo",
+    imageWidth: 1920,
+    imageHeight: 854,
+    secondWidth: 1920,
+    secondHeight: 857,
     colorTheme: {
       gradient:
         "radial-gradient(circle at 60% 45%, rgba(255, 255, 255, 0.05) 0%, rgba(20, 20, 24, 0.85) 45%, rgba(10, 10, 11, 0.98) 80%)",
