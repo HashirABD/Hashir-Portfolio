@@ -3,6 +3,7 @@ export interface Project {
   title: string;
   number: string;
   tags: string[];
+  status: string;
   description: string;
   liveUrl?: string;
   repoUrl?: string;
@@ -21,6 +22,7 @@ export const PROJECTS: Project[] = [
     number: "01",
     title: "BillRight",
     tags: ["Next.js", "Tailwind CSS", "Web App"],
+    status: "Live",
     description:
       "Audits utility catch up bills against statutory back billing limits so consumers can spot overcharges.",
     liveUrl: "https://billright-zeta.vercel.app/",
@@ -38,6 +40,7 @@ export const PROJECTS: Project[] = [
     number: "02",
     title: "Pak-Pulse",
     tags: ["Next.js", "SQLite", "News App"],
+    status: "Source only",
     description:
       "Delivers strictly neutral daily briefings on Pakistan politics.",
     repoUrl: "https://github.com/HashirABD/pak-pulse",
@@ -54,6 +57,7 @@ export const PROJECTS: Project[] = [
     number: "03",
     title: "RegSpectre",
     tags: ["SystemVerilog", "C Firmware", "Kiro", "In Progress"],
+    status: "In progress",
     description:
       "A co verification studio that catches write 1 to clear register bugs between SystemVerilog RTL and C firmware drivers. Built with Kiro for Kiroween 2026, still in progress.",
     repoUrl: "https://github.com/HashirABD/regspectre",
@@ -70,6 +74,7 @@ export const PROJECTS: Project[] = [
     number: "04",
     title: "Hospital AI Agent",
     tags: ["AI Agent", "Demo"],
+    status: "Demo",
     description:
       "A working AI agent demo for a hospital use case. It books doctor appointments, answers questions about hospital activities and audit reports, and tells donors how to donate.",
     isDemoOnly: true,

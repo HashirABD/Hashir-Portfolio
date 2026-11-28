@@ -9,7 +9,7 @@ export function ProjectsSection() {
   return (
     <section
       id="projects"
-      className="relative py-28 px-6 sm:px-10 lg:px-16 max-w-7xl mx-auto"
+      className="relative py-20 sm:py-28 px-5 sm:px-10 lg:px-16 max-w-7xl mx-auto overflow-hidden w-full"
     >
       {/* Section Header */}
       <div className="flex items-center gap-3 mb-6">
@@ -59,11 +59,7 @@ export function ProjectsSection() {
                 </span>
 
                 <span className="font-mono text-[11px] px-2.5 py-1 rounded-full bg-black/60 backdrop-blur-md text-white/80 border border-white/10">
-                  {proj.isDemoOnly
-                    ? "Demo"
-                    : proj.tags.includes("In Progress")
-                    ? "In Progress"
-                    : "Production"}
+                  {proj.status}
                 </span>
               </div>
 

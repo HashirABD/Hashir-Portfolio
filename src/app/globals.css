@@ -33,6 +33,9 @@ html.light {
 html {
   scroll-behavior: smooth;
   color-scheme: dark;
+  overflow-x: hidden;
+  max-width: 100%;
+  width: 100%;
 }
 
 html.light {
@@ -44,8 +47,11 @@ body {
   color: var(--text);
   font-family: var(--font-sans), system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   overflow-x: hidden;
+  max-width: 100%;
+  width: 100%;
   transition: background-color 0.25s ease, color 0.25s ease;
   min-height: 100vh;
+  position: relative;
 }
 
 /* Custom selection */
@@ -86,7 +92,7 @@ html.light ::selection {
 }
 
 .glass-nav {
-  background: rgba(10, 10, 11, 0.75);
+  background: rgba(10, 10, 11, 0.85);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
   border-bottom: 1px solid var(--border);

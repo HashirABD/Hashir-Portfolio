@@ -1,13 +1,31 @@
 "use client";
 
-import React, { useRef } from "react";
-import { Canvas, useFrame } from "@react-three/fiber";
-import { Float, Environment } from "@react-three/drei";
+import React, { useRef, Suspense } from "react";
+import { Canvas, useFrame, useThree } from "@react-three/fiber";
+import { Environment } from "@react-three/drei";
 import * as THREE from "three";
 
 function PolishedChromeKnot() {
   const meshRef = useRef<THREE.Mesh>(null);
   const targetRotation = useRef({ x: 0, y: 0 });
+  const { viewport } = useThree();
+
+  const isPortrait = viewport.aspect < 1.15;
+  const isMobile = viewport.width < 5.2;
+
+  // Responsive position & scale:
+  // Desktop Widescreen:
+  // - 1.8x bigger (~540px tall at 1080p, camera z 5.0, scale 0.55)
+  // - Horizontal centre at 74% of width (+viewport.width * 0.24)
+  // - Vertical centre at 52% of hero height from top (-viewport.height * 0.02)
+  // - Fully visible inside hero with >= 6% empty space on every side
+  // Tablet Portrait (e.g. 768px):
+  // - Compact scale (0.32), centered lower (-0.16 height) below text
+  // Mobile (< 768px):
+  // - Unchanged fallback coordinates
+  const posX = isPortrait ? 0 : isMobile ? viewport.width * 0.14 : viewport.width * 0.24;
+  const posY = isPortrait ? -viewport.height * 0.16 : isMobile ? -viewport.height * 0.22 : -viewport.height * 0.02;
+  const meshScale = isPortrait ? 0.32 : isMobile ? 0.68 : 0.55;
 
   useFrame((state, delta) => {
     if (!meshRef.current) return;
@@ -17,8 +35,8 @@ function PolishedChromeKnot() {
     targetRotation.current.y += delta * 0.26;
 
     // Gentle reaction to mouse movement
-    const mouseX = state.pointer.x * 0.4;
-    const mouseY = state.pointer.y * 0.4;
+    const mouseX = state.pointer.x * 0.35;
+    const mouseY = state.pointer.y * 0.35;
 
     meshRef.current.rotation.x = THREE.MathUtils.lerp(
       meshRef.current.rotation.x,
@@ -30,51 +48,68 @@ function PolishedChromeKnot() {
       targetRotation.current.y + mouseX,
       0.06
     );
+
+    // Limit position shift to at most 1% so the knot stays firmly within safe margins
+    const maxShiftX = isMobile ? 0 : viewport.width * 0.01;
+    const maxShiftY = isMobile ? 0 : viewport.height * 0.01;
+    const targetX = posX + state.pointer.x * maxShiftX;
+    const targetY = posY + state.pointer.y * maxShiftY;
+
+    meshRef.current.position.x = THREE.MathUtils.lerp(
+      meshRef.current.position.x,
+      targetX,
+      0.05
+    );
+    meshRef.current.position.y = THREE.MathUtils.lerp(
+      meshRef.current.position.y,
+      targetY,
+      0.05
+    );
   });
 
   return (
-    <Float speed={1.6} rotationIntensity={0.35} floatIntensity={0.5}>
-      <mesh ref={meshRef} position={[0, 0, 0]} scale={1.15}>
-        <torusKnotGeometry args={[1.35, 0.42, 240, 40, 2, 3]} />
-        <meshPhysicalMaterial
-          color="#C9CCD1"
-          metalness={1.0}
-          roughness={0.15}
-          clearcoat={0.3}
-          clearcoatRoughness={0.1}
-          envMapIntensity={2.4}
-          reflectivity={1.0}
-        />
-      </mesh>
-    </Float>
+    <mesh ref={meshRef} position={[posX, posY, 0]} scale={meshScale}>
+      <torusKnotGeometry args={[1.35, 0.42, 240, 40, 2, 3]} />
+      <meshPhysicalMaterial
+        color="#DCE0E6"
+        metalness={0.88}
+        roughness={0.18}
+        clearcoat={0.4}
+        clearcoatRoughness={0.1}
+        reflectivity={0.9}
+        envMapIntensity={1.8}
+      />
+    </mesh>
   );
 }
 
 export default function ThreeHeroCanvas() {
   return (
-    <div className="absolute inset-0 w-full h-full pointer-events-none">
+    <div className="absolute inset-0 w-full h-full overflow-hidden pointer-events-none">
       <Canvas
-        camera={{ position: [0, 0, 5.2], fov: 42 }}
+        camera={{ position: [0, 0, 5.0], fov: 42 }}
         dpr={[1, 1.5]}
         gl={{
           antialias: true,
           alpha: true,
           powerPreference: "high-performance",
         }}
-        style={{ pointerEvents: "auto" }}
+        style={{ width: "100%", height: "100%", pointerEvents: "auto" }}
       >
-        {/* Bright Studio Environment for crisp, high-visibility chrome reflections */}
-        <Environment preset="studio" />
-
         {/* Ambient & Key Studio Lighting */}
-        <ambientLight intensity={1.2} color="#ffffff" />
-        <directionalLight position={[10, 10, 8]} intensity={3.2} color="#ffffff" />
-        <directionalLight position={[-10, -5, 6]} intensity={1.8} color="#f0f2f5" />
-        <pointLight position={[5, 6, 4]} intensity={2.5} color="#ffffff" distance={20} />
+        <ambientLight intensity={1.5} color="#ffffff" />
+        <directionalLight position={[10, 10, 8]} intensity={3.5} color="#ffffff" />
+        <directionalLight position={[-10, -5, 6]} intensity={2.0} color="#f0f2f5" />
+        <pointLight position={[5, 6, 4]} intensity={3.0} color="#ffffff" distance={20} />
 
         {/* Subtle warm amber rim light */}
-        <directionalLight position={[-8, 6, -6]} intensity={1.8} color="#E8B04B" />
-        <pointLight position={[6, -4, -4]} intensity={1.6} color="#E8B04B" distance={15} />
+        <directionalLight position={[-8, 6, -6]} intensity={2.2} color="#E8B04B" />
+        <pointLight position={[6, -4, -4]} intensity={2.0} color="#E8B04B" distance={15} />
+
+        {/* Bright Studio Environment for crisp chrome reflections */}
+        <Suspense fallback={null}>
+          <Environment preset="studio" />
+        </Suspense>
 
         <PolishedChromeKnot />
       </Canvas>

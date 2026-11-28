@@ -81,7 +81,7 @@ export function MenuOverlay({ isOpen, onClose }: MenuOverlayProps) {
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: -20 }}
           transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-          className="fixed inset-0 z-50 bg-[#FFFFFF] text-neutral-900 flex flex-col justify-between p-6 sm:p-10 lg:p-16 overflow-y-auto"
+          className="fixed inset-0 z-50 bg-[#FFFFFF] text-neutral-900 flex flex-col justify-between p-5 sm:p-10 lg:p-16 overflow-y-auto max-w-full overflow-x-hidden"
         >
           {/* Top header within menu */}
           <div className="flex items-center justify-between border-b border-neutral-200 pb-6">
@@ -162,42 +162,54 @@ export function MenuOverlay({ isOpen, onClose }: MenuOverlayProps) {
             </div>
 
             {/* Right: Direct Channels including Email Card in exact 3-row vertical layout */}
-            <div className="lg:col-span-3 flex flex-col gap-3">
+            {/* Right: Direct Channels including Email Card with CSS Container Query */}
+            <div className="lg:col-span-3 flex flex-col gap-3 w-full min-w-0">
               <span className="text-xs uppercase tracking-widest text-neutral-400 font-mono mb-1">
                 Direct Channels
               </span>
 
-              {/* Email Card (Matching 3-Row Vertical Layout) */}
-              <div className="p-4 rounded-2xl border border-neutral-200 bg-neutral-50 flex flex-col gap-2.5">
+              {/* Email Card (CSS container: container-type inline-size, padding 20px, clamp(11px, 5.4cqw, 18px)) */}
+              <div
+                className="rounded-2xl border border-neutral-200 bg-neutral-50 flex flex-col gap-3"
+                style={{
+                  containerType: "inline-size",
+                  width: "100%",
+                  boxSizing: "border-box",
+                  minWidth: 0,
+                  overflow: "hidden",
+                  padding: "20px",
+                }}
+              >
                 {/* Row 1: Label and icon */}
-                <div className="flex items-center gap-2 text-neutral-500">
-                  <Mail className="w-3.5 h-3.5" />
-                  <span className="text-[11px] font-mono uppercase tracking-wider">
+                <div className="flex items-center gap-2 text-neutral-500 min-w-0">
+                  <Mail className="w-3.5 h-3.5 shrink-0" />
+                  <span className="text-[11px] font-mono uppercase tracking-wider truncate">
                     EMAIL ADDRESS
                   </span>
                 </div>
 
-                {/* Row 2: Full email on one line, nowrap, overflow visible, responsive clamp */}
-                <div className="w-full overflow-visible">
+                {/* Row 2: Full email on one line, container query clamp, nowrap, display block, max-w-full */}
+                <div className="w-full min-w-0 overflow-hidden" style={{ minWidth: 0 }}>
                   <a
                     href={`mailto:${SOCIAL_LINKS.email}`}
-                    className="block font-medium text-neutral-900 hover:text-[#B8801A] transition-colors select-all leading-tight"
+                    className="font-medium text-neutral-900 hover:text-[#B8801A] transition-colors select-all leading-tight"
                     style={{
+                      fontSize: "clamp(11px, 5.4cqw, 18px)",
                       whiteSpace: "nowrap",
-                      overflow: "visible",
-                      fontSize: "clamp(13px, 1.6vw, 17px)",
+                      display: "block",
+                      maxWidth: "100%",
                     }}
                   >
                     {SOCIAL_LINKS.email}
                   </a>
                 </div>
 
-                {/* Row 3: Copy and Compose buttons side by side with a small gap */}
-                <div className="flex items-center gap-2 pt-0.5">
+                {/* Row 3: Copy and Compose buttons side by side below the address */}
+                <div className="flex items-center gap-2 pt-0.5 min-w-0 flex-wrap">
                   <button
                     onClick={copyEmail}
                     aria-label="Copy email address"
-                    className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-neutral-300 bg-white hover:bg-neutral-100 text-xs font-medium text-neutral-800 transition-colors"
+                    className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-neutral-300 bg-white hover:bg-neutral-100 text-xs font-medium text-neutral-800 transition-colors shrink-0"
                   >
                     {copied ? (
                       <>
@@ -214,7 +226,7 @@ export function MenuOverlay({ isOpen, onClose }: MenuOverlayProps) {
 
                   <a
                     href={`mailto:${SOCIAL_LINKS.email}`}
-                    className="flex items-center gap-1 px-3 py-1.5 rounded-lg bg-[#E8B04B] hover:opacity-90 text-black text-xs font-medium transition-opacity"
+                    className="flex items-center gap-1 px-3 py-1.5 rounded-lg bg-[#E8B04B] hover:opacity-90 text-black text-xs font-medium transition-opacity shrink-0"
                   >
                     <span>Compose</span>
                     <ArrowUpRight className="w-3.5 h-3.5" />
@@ -226,17 +238,17 @@ export function MenuOverlay({ isOpen, onClose }: MenuOverlayProps) {
               <a
                 href={SOCIAL_LINKS.cvPath}
                 download="Hashir-Abdullah-CV.pdf"
-                className="group flex items-center justify-between p-3.5 rounded-2xl border border-neutral-200 bg-neutral-50 hover:border-[#E8B04B] hover:shadow-md transition-all duration-200"
+                className="group flex items-center justify-between p-3.5 rounded-2xl border border-neutral-200 bg-neutral-50 hover:border-[#E8B04B] hover:shadow-md transition-all duration-200 w-full min-w-0 overflow-hidden"
               >
-                <div className="flex items-center gap-3">
-                  <div className="w-9 h-9 rounded-xl bg-white border border-neutral-200 text-neutral-800 flex items-center justify-center group-hover:border-[#E8B04B] transition-colors">
+                <div className="flex items-center gap-3 min-w-0">
+                  <div className="w-9 h-9 rounded-xl bg-white border border-neutral-200 text-neutral-800 flex items-center justify-center group-hover:border-[#E8B04B] transition-colors shrink-0">
                     <Download className="w-4 h-4 text-neutral-700" />
                   </div>
-                  <div className="text-sm font-semibold text-neutral-900">
+                  <div className="text-sm font-semibold text-neutral-900 truncate">
                     Download CV
                   </div>
                 </div>
-                <ArrowUpRight className="w-4 h-4 text-neutral-400 group-hover:text-[#B8801A] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
+                <ArrowUpRight className="w-4 h-4 text-neutral-400 group-hover:text-[#B8801A] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all shrink-0" />
               </a>
 
               {/* LinkedIn */}
@@ -244,17 +256,17 @@ export function MenuOverlay({ isOpen, onClose }: MenuOverlayProps) {
                 href={SOCIAL_LINKS.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group flex items-center justify-between p-3 rounded-2xl border border-neutral-200 bg-neutral-50 hover:border-[#E8B04B] hover:shadow-md transition-all duration-200"
+                className="group flex items-center justify-between p-3 rounded-2xl border border-neutral-200 bg-neutral-50 hover:border-[#E8B04B] hover:shadow-md transition-all duration-200 w-full min-w-0 overflow-hidden"
               >
-                <div className="flex items-center gap-3">
-                  <div className="w-8 h-8 rounded-xl bg-white border border-neutral-200 text-neutral-700 flex items-center justify-center">
+                <div className="flex items-center gap-3 min-w-0">
+                  <div className="w-8 h-8 rounded-xl bg-white border border-neutral-200 text-neutral-700 flex items-center justify-center shrink-0">
                     <Linkedin className="w-3.5 h-3.5" />
                   </div>
-                  <div className="text-sm font-medium text-neutral-800">
+                  <div className="text-sm font-medium text-neutral-800 truncate">
                     LinkedIn
                   </div>
                 </div>
-                <ArrowUpRight className="w-4 h-4 text-neutral-400 group-hover:text-[#B8801A] transition-colors" />
+                <ArrowUpRight className="w-4 h-4 text-neutral-400 group-hover:text-[#B8801A] transition-colors shrink-0" />
               </a>
 
               {/* GitHub */}
@@ -262,17 +274,17 @@ export function MenuOverlay({ isOpen, onClose }: MenuOverlayProps) {
                 href={SOCIAL_LINKS.github}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group flex items-center justify-between p-3 rounded-2xl border border-neutral-200 bg-neutral-50 hover:border-[#E8B04B] hover:shadow-md transition-all duration-200"
+                className="group flex items-center justify-between p-3 rounded-2xl border border-neutral-200 bg-neutral-50 hover:border-[#E8B04B] hover:shadow-md transition-all duration-200 w-full min-w-0 overflow-hidden"
               >
-                <div className="flex items-center gap-3">
-                  <div className="w-8 h-8 rounded-xl bg-white border border-neutral-200 text-neutral-700 flex items-center justify-center">
+                <div className="flex items-center gap-3 min-w-0">
+                  <div className="w-8 h-8 rounded-xl bg-white border border-neutral-200 text-neutral-700 flex items-center justify-center shrink-0">
                     <Github className="w-3.5 h-3.5" />
                   </div>
-                  <div className="text-sm font-medium text-neutral-800">
+                  <div className="text-sm font-medium text-neutral-800 truncate">
                     GitHub
                   </div>
                 </div>
-                <ArrowUpRight className="w-4 h-4 text-neutral-400 group-hover:text-[#B8801A] transition-colors" />
+                <ArrowUpRight className="w-4 h-4 text-neutral-400 group-hover:text-[#B8801A] transition-colors shrink-0" />
               </a>
 
               {/* Fiverr */}
@@ -280,17 +292,17 @@ export function MenuOverlay({ isOpen, onClose }: MenuOverlayProps) {
                 href={SOCIAL_LINKS.fiverr}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group flex items-center justify-between p-3 rounded-2xl border border-neutral-200 bg-neutral-50 hover:border-[#E8B04B] hover:shadow-md transition-all duration-200"
+                className="group flex items-center justify-between p-3 rounded-2xl border border-neutral-200 bg-neutral-50 hover:border-[#E8B04B] hover:shadow-md transition-all duration-200 w-full min-w-0 overflow-hidden"
               >
-                <div className="flex items-center gap-3">
-                  <div className="w-8 h-8 rounded-xl bg-white border border-neutral-200 text-neutral-700 flex items-center justify-center font-bold text-xs">
+                <div className="flex items-center gap-3 min-w-0">
+                  <div className="w-8 h-8 rounded-xl bg-white border border-neutral-200 text-neutral-700 flex items-center justify-center font-bold text-xs shrink-0">
                     fi
                   </div>
-                  <div className="text-sm font-medium text-neutral-800">
+                  <div className="text-sm font-medium text-neutral-800 truncate">
                     Fiverr
                   </div>
                 </div>
-                <ArrowUpRight className="w-4 h-4 text-neutral-400 group-hover:text-[#B8801A] transition-colors" />
+                <ArrowUpRight className="w-4 h-4 text-neutral-400 group-hover:text-[#B8801A] transition-colors shrink-0" />
               </a>
 
               {/* WhatsApp */}
@@ -298,17 +310,22 @@ export function MenuOverlay({ isOpen, onClose }: MenuOverlayProps) {
                 href={SOCIAL_LINKS.whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group flex items-center justify-between p-3 rounded-2xl border border-neutral-200 bg-neutral-50 hover:border-[#E8B04B] hover:shadow-md transition-all duration-200"
+                className="group flex items-center justify-between p-3 rounded-2xl border border-neutral-200 bg-neutral-50 hover:border-[#E8B04B] hover:shadow-md transition-all duration-200 w-full min-w-0 overflow-hidden"
               >
-                <div className="flex items-center gap-3">
-                  <div className="w-8 h-8 rounded-xl bg-white border border-neutral-200 text-neutral-700 flex items-center justify-center">
+                <div className="flex items-center gap-3 min-w-0">
+                  <div className="w-8 h-8 rounded-xl bg-white border border-neutral-200 text-neutral-700 flex items-center justify-center shrink-0">
                     <MessageCircle className="w-3.5 h-3.5" />
                   </div>
-                  <div className="text-sm font-medium text-neutral-800">
-                    WhatsApp
+                  <div className="min-w-0">
+                    <div className="text-sm font-medium text-neutral-800 truncate">
+                      WhatsApp
+                    </div>
+                    <div className="text-[11px] font-mono text-neutral-500 truncate">
+                      {SOCIAL_LINKS.whatsapp}
+                    </div>
                   </div>
                 </div>
-                <ArrowUpRight className="w-4 h-4 text-neutral-400 group-hover:text-[#B8801A] transition-colors" />
+                <ArrowUpRight className="w-4 h-4 text-neutral-400 group-hover:text-[#B8801A] transition-colors shrink-0" />
               </a>
             </div>
           </div>

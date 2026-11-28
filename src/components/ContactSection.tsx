@@ -25,7 +25,7 @@ export function ContactSection() {
   return (
     <section
       id="contact"
-      className="relative py-28 px-6 sm:px-10 lg:px-16 max-w-7xl mx-auto"
+      className="relative py-20 sm:py-28 px-5 sm:px-10 lg:px-16 max-w-7xl mx-auto overflow-hidden w-full"
     >
       {/* Subtle ambient lighting */}
       <div className="absolute bottom-0 right-1/4 w-[450px] h-[450px] rounded-full bg-[var(--accent-glow)] blur-[150px] pointer-events-none" />
@@ -65,26 +65,37 @@ export function ContactSection() {
         </div>
 
         {/* Right Contact Cards & Direct Buttons */}
-        <div className="lg:col-span-6 flex flex-col gap-4">
-          {/* Email Card (Strict 3-Row Vertical Layout on all screen sizes) */}
-          <div className="p-6 sm:p-7 rounded-3xl glass-panel border border-border flex flex-col gap-3.5">
+        <div className="lg:col-span-6 flex flex-col gap-4 w-full min-w-0">
+          {/* Email Card (Strict 3-Row Vertical Layout with CSS Container Query) */}
+          <div
+            className="rounded-3xl glass-panel border border-border flex flex-col gap-3.5"
+            style={{
+              containerType: "inline-size",
+              width: "100%",
+              boxSizing: "border-box",
+              minWidth: 0,
+              overflow: "hidden",
+              padding: "20px",
+            }}
+          >
             {/* Row 1: The small label "EMAIL ADDRESS" and the mail icon */}
-            <div className="flex items-center gap-2.5 text-text-muted">
+            <div className="flex items-center gap-2.5 text-text-muted min-w-0">
               <Mail className="w-4 h-4 text-text-muted shrink-0" />
-              <span className="text-xs font-mono uppercase tracking-wider text-text-muted">
+              <span className="text-xs font-mono uppercase tracking-wider text-text-muted truncate">
                 EMAIL ADDRESS
               </span>
             </div>
 
-            {/* Row 2: Full email address on one line, nowrap, overflow visible, clamp(15px, 2.2vw, 22px) */}
-            <div className="w-full overflow-visible py-0.5">
+            {/* Row 2: Full email address on one line, container query clamp, nowrap, display block, max-w-full */}
+            <div className="w-full min-w-0 overflow-hidden py-0.5" style={{ minWidth: 0 }}>
               <a
                 href={`mailto:${SOCIAL_LINKS.email}`}
-                className="block font-medium text-text hover:text-[var(--accent)] transition-colors select-all leading-snug"
+                className="font-medium text-text hover:text-[var(--accent)] transition-colors select-all leading-snug"
                 style={{
+                  fontSize: "clamp(11px, 5.4cqw, 18px)",
                   whiteSpace: "nowrap",
-                  overflow: "visible",
-                  fontSize: "clamp(15px, 2.2vw, 22px)",
+                  display: "block",
+                  maxWidth: "100%",
                 }}
               >
                 {SOCIAL_LINKS.email}
@@ -92,11 +103,11 @@ export function ContactSection() {
             </div>
 
             {/* Row 3: Copy and Compose buttons side by side under the address with a small gap */}
-            <div className="flex items-center gap-2.5 pt-1">
+            <div className="flex items-center gap-2.5 pt-1 min-w-0 flex-wrap">
               <button
                 onClick={copyEmail}
                 aria-label="Copy email address"
-                className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-border bg-surface hover:border-text-muted text-xs font-medium text-text transition-colors"
+                className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-border bg-surface hover:border-text-muted text-xs font-medium text-text transition-colors shrink-0"
               >
                 {copied ? (
                   <>
@@ -113,7 +124,7 @@ export function ContactSection() {
 
               <a
                 href={`mailto:${SOCIAL_LINKS.email}`}
-                className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[var(--accent)] hover:opacity-90 text-black text-xs font-medium transition-opacity"
+                className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[var(--accent)] hover:opacity-90 text-black text-xs font-medium transition-opacity shrink-0"
               >
                 <span>Compose</span>
                 <ArrowUpRight className="w-3.5 h-3.5" />

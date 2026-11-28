@@ -9,7 +9,7 @@ export function Footer() {
   };
 
   return (
-    <footer className="relative border-t border-border py-12 px-6 sm:px-10 lg:px-16 max-w-7xl mx-auto">
+    <footer className="relative border-t border-border py-12 px-5 sm:px-10 lg:px-16 max-w-7xl mx-auto overflow-hidden w-full">
       <div className="flex flex-col md:flex-row items-center justify-between gap-6">
         <div className="flex flex-col items-center md:items-start text-center md:text-left gap-1">
           <div className="font-serif text-lg text-text tracking-wide">
