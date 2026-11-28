@@ -27,7 +27,7 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://hashirabdullah.vercel.app"),
+  metadataBase: new URL("https://hashir-abdullah-portfolio.vercel.app"),
   title: "Hashir Abdullah — AI Agents, Web Products & Silicon Verification",
   description:
     "EE undergrad at UET Lahore, graduating in 2027. Building AI agents, custom websites, and embedded systems and silicon verification projects.",
@@ -49,14 +49,14 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: "https://hashirabdullah.vercel.app",
+    url: "https://hashir-abdullah-portfolio.vercel.app",
     title: "Hashir Abdullah — AI Agents, Web Products & Silicon Verification",
     description:
       "EE undergrad at UET Lahore, graduating in 2027. Building AI agents, custom websites, and embedded systems and silicon verification projects.",
     siteName: "Hashir Abdullah Portfolio",
     images: [
       {
-        url: "/Hashir-Abdullah.png",
+        url: "https://hashir-abdullah-portfolio.vercel.app/Hashir-Abdullah.png",
         width: 1200,
         height: 630,
         alt: "Hashir Abdullah - AI Agents, Web Products & Silicon Verification",
@@ -68,7 +68,7 @@ export const metadata: Metadata = {
     title: "Hashir Abdullah — AI Agents, Web Products & Silicon Verification",
     description:
       "EE undergrad at UET Lahore, graduating in 2027. Building AI agents, custom websites, and embedded systems and silicon verification projects.",
-    images: ["/Hashir-Abdullah.png"],
+    images: ["https://hashir-abdullah-portfolio.vercel.app/Hashir-Abdullah.png"],
   },
   icons: {
     icon: "/favicon.ico",

@@ -124,7 +124,7 @@ export function ProjectsSection() {
 
                 {proj.isDemoOnly && (
                   <div className="inline-flex items-center text-xs text-text-muted font-mono py-2">
-                    <span>Hospital Use Case • Prototype</span>
+                    <span>Hospital Use Case, Prototype</span>
                   </div>
                 )}
               </div>

@@ -149,13 +149,13 @@ export function MenuOverlay({ isOpen, onClose }: MenuOverlayProps) {
                       Focus Areas
                     </span>
                     <p className="text-xs text-neutral-400 leading-relaxed">
-                      Autonomous AI Agents • Full-Stack Web • Embedded Firmware •
+                      Autonomous AI Agents, Full-Stack Web, Embedded Firmware,
                       SystemVerilog RTL &amp; Silicon Verification
                     </p>
                   </div>
 
                   <span className="text-[11px] font-mono text-neutral-500">
-                    UET Lahore • Graduating 2027
+                    UET Lahore, Graduating 2027
                   </span>
                 </div>
               </div>
@@ -315,8 +315,8 @@ export function MenuOverlay({ isOpen, onClose }: MenuOverlayProps) {
 
           {/* Footer inside menu */}
           <div className="border-t border-neutral-200 pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-neutral-500 gap-2">
-            <span>© 2026 Hashir Abdullah • Built with Next.js &amp; React Three Fiber</span>
-            <span>Embedded Systems &amp; Silicon Verification • UET Lahore &apos;27</span>
+            <span>© 2026 Hashir Abdullah, Built with Next.js &amp; React Three Fiber</span>
+            <span>Embedded Systems &amp; Silicon Verification, UET Lahore &apos;27</span>
           </div>
         </motion.div>
       )}

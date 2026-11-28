@@ -16,7 +16,7 @@ export function Footer() {
             Hashir Abdullah
           </div>
           <p className="text-xs text-text-muted font-sans">
-            AI Agents, Web Products, Embedded Systems &amp; Silicon Verification • UET Lahore &apos;27
+            AI Agents, Web Products, Embedded Systems &amp; Silicon Verification, UET Lahore &apos;27
           </p>
         </div>
 
