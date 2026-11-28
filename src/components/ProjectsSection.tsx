@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import Image from "next/image";
 import { motion } from "framer-motion";
 import { ExternalLink, Github } from "lucide-react";
 import { PROJECTS } from "@/types/portfolio";
@@ -41,16 +42,48 @@ export function ProjectsSection() {
             transition={{ duration: 0.45, delay: idx * 0.08 }}
             className="group relative flex flex-col justify-between rounded-3xl glass-panel border border-border overflow-hidden hover:border-[var(--accent)] hover:shadow-2xl transition-all duration-300"
           >
-            {/* Visual Header / Project Banner */}
+            {/* Visual Header / Project Banner with 16/10 aspect ratio */}
             <div
-              className="relative w-full h-48 sm:h-52 p-6 flex flex-col justify-between overflow-hidden"
-              style={{ background: proj.colorTheme.gradient }}
+              className="relative w-full aspect-[16/10] p-6 flex flex-col justify-between overflow-hidden"
+              style={proj.coverImage ? undefined : { background: proj.colorTheme.gradient }}
             >
-              {/* Subtle ambient warmth */}
-              <div
-                className="absolute -top-12 -right-12 w-48 h-48 rounded-full blur-3xl opacity-40 group-hover:scale-125 transition-transform duration-700"
-                style={{ backgroundColor: proj.colorTheme.glow }}
-              />
+              {proj.coverImage ? (
+                <>
+                  {/* Primary Cover Image */}
+                  <Image
+                    src={proj.coverImage}
+                    alt={proj.imageAlt || `${proj.title} preview`}
+                    fill
+                    sizes="(max-width: 768px) 100vw, 50vw"
+                    className="object-cover object-top"
+                    priority={idx < 2}
+                  />
+
+                  {/* Desktop Hover Second Image (smooth crossfade, hidden on touch devices) */}
+                  {proj.secondImage && (
+                    <Image
+                      src={proj.secondImage}
+                      alt=""
+                      aria-hidden="true"
+                      fill
+                      sizes="(max-width: 768px) 100vw, 50vw"
+                      className="object-cover object-top opacity-0 [@media(hover:hover)]:group-hover:opacity-100 transition-opacity duration-500 ease-in-out pointer-events-none"
+                    />
+                  )}
+
+                  {/* Subtle dark gradient overlay for text readability */}
+                  <div
+                    className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/35 to-black/30 pointer-events-none"
+                    aria-hidden="true"
+                  />
+                </>
+              ) : (
+                /* Subtle ambient warmth for cards without screenshots (RegSpectre) */
+                <div
+                  className="absolute -top-12 -right-12 w-48 h-48 rounded-full blur-3xl opacity-40 group-hover:scale-125 transition-transform duration-700 pointer-events-none"
+                  style={{ backgroundColor: proj.colorTheme.glow }}
+                />
+              )}
 
               {/* Number and Plain Status Text (strictly no dots) */}
               <div className="relative z-10 flex items-center justify-between">
@@ -65,7 +98,7 @@ export function ProjectsSection() {
 
               {/* Project title inside banner */}
               <div className="relative z-10">
-                <h3 className="font-serif text-3xl sm:text-4xl text-white font-normal tracking-tight group-hover:translate-x-1 transition-transform duration-300">
+                <h3 className="font-serif text-3xl sm:text-4xl text-white font-normal tracking-tight group-hover:translate-x-1 transition-transform duration-300 drop-shadow-sm">
                   {proj.title}
                 </h3>
               </div>
@@ -93,7 +126,7 @@ export function ProjectsSection() {
               </div>
 
               {/* Action Links */}
-              <div className="flex items-center gap-3 pt-4 border-t border-border">
+              <div className="flex items-center gap-3 pt-4 border-t border-border flex-wrap">
                 {proj.liveUrl && (
                   <a
                     href={proj.liveUrl}
@@ -101,7 +134,7 @@ export function ProjectsSection() {
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold bg-[var(--accent)] text-black hover:opacity-90 transition-opacity shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
                   >
-                    <span>Live Preview</span>
+                    <span>{proj.isDemoOnly ? "Live Demo" : "Live Preview"}</span>
                     <ExternalLink className="w-3.5 h-3.5" />
                   </a>
                 )}
@@ -116,12 +149,6 @@ export function ProjectsSection() {
                     <Github className="w-3.5 h-3.5 text-text-muted" />
                     <span>Source Code</span>
                   </a>
-                )}
-
-                {proj.isDemoOnly && (
-                  <div className="inline-flex items-center text-xs text-text-muted font-mono py-2">
-                    <span>Hospital Use Case, Prototype</span>
-                  </div>
                 )}
               </div>
             </div>

@@ -81,11 +81,9 @@ export function Hero() {
   // - Second tap: opens the link (if available)
   const handlePillClick = (proj: Project) => {
     if (activeProject?.id === proj.id) {
-      if (!proj.isDemoOnly) {
-        const targetUrl = proj.liveUrl || proj.repoUrl;
-        if (targetUrl) {
-          window.open(targetUrl, "_blank", "noopener,noreferrer");
-        }
+      const targetUrl = proj.liveUrl || proj.repoUrl;
+      if (targetUrl) {
+        window.open(targetUrl, "_blank", "noopener,noreferrer");
       }
     } else {
       setActiveProject(proj);
@@ -93,7 +91,6 @@ export function Hero() {
   };
 
   const handleOpenProject = (proj: Project) => {
-    if (proj.isDemoOnly) return;
     const targetUrl = proj.liveUrl || proj.repoUrl;
     if (targetUrl) {
       window.open(targetUrl, "_blank", "noopener,noreferrer");
@@ -240,12 +237,12 @@ export function Hero() {
               {/* Action buttons on the hover/tap view */}
               <div className="flex flex-wrap items-center gap-2 sm:gap-3 shrink-0 pt-2 lg:pt-0">
                 {/* Mobile Open project button */}
-                {!activeProject.isDemoOnly && (
+                {(activeProject.liveUrl || activeProject.repoUrl) && (
                   <button
                     onClick={() => handleOpenProject(activeProject)}
                     className="flex sm:hidden items-center gap-1.5 px-4 py-2 rounded-full text-xs font-semibold bg-[var(--accent)] text-black hover:opacity-90 transition-opacity shadow-sm"
                   >
-                    <span>Open project</span>
+                    <span>{activeProject.isDemoOnly ? "Live Demo" : "Open project"}</span>
                     <ArrowUpRight className="w-3.5 h-3.5" />
                   </button>
                 )}
@@ -258,7 +255,7 @@ export function Hero() {
                     rel="noopener noreferrer"
                     className="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-medium bg-[var(--accent)] text-black hover:opacity-90 transition-opacity shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
                   >
-                    <span>Live</span>
+                    <span>{activeProject.isDemoOnly ? "Live Demo" : "Live"}</span>
                     <ExternalLink className="w-3.5 h-3.5" />
                   </a>
                 )}
@@ -274,12 +271,6 @@ export function Hero() {
                     <Github className="w-3.5 h-3.5 text-text-muted" />
                     <span>Code</span>
                   </a>
-                )}
-
-                {activeProject.isDemoOnly && (
-                  <span className="text-xs font-mono px-3 py-1.5 rounded-full border border-border bg-surface text-text-muted">
-                    Private Demo Stage
-                  </span>
                 )}
               </div>
             </motion.div>
@@ -319,13 +310,7 @@ export function Hero() {
                     <span>{proj.title}</span>
                   </div>
 
-                  {proj.isDemoOnly ? (
-                    <span className="text-[10px] uppercase font-mono px-1.5 py-0.5 rounded border border-border text-text-muted">
-                      Demo
-                    </span>
-                  ) : (
-                    <ArrowUpRight className="w-3.5 h-3.5 text-text-muted group-hover:text-[var(--accent)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
-                  )}
+                  <ArrowUpRight className="w-3.5 h-3.5 text-text-muted group-hover:text-[var(--accent)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
                 </button>
               );
             })}

@@ -8,6 +8,9 @@ export interface Project {
   liveUrl?: string;
   repoUrl?: string;
   isDemoOnly?: boolean;
+  coverImage?: string;
+  secondImage?: string;
+  imageAlt?: string;
   colorTheme: {
     gradient: string;
     glow: string;
@@ -27,6 +30,9 @@ export const PROJECTS: Project[] = [
       "Audits utility catch up bills against statutory back billing limits so consumers can spot overcharges.",
     liveUrl: "https://billright-zeta.vercel.app/",
     repoUrl: "https://github.com/HashirABD/billright",
+    coverImage: "/projects/billright/cover.png",
+    secondImage: "/projects/billright/second.png",
+    imageAlt: "BillRight utility catch up bills audit web app interface",
     colorTheme: {
       gradient:
         "radial-gradient(circle at 65% 45%, rgba(255, 255, 255, 0.05) 0%, rgba(20, 20, 22, 0.85) 45%, rgba(10, 10, 11, 0.98) 80%)",
@@ -40,10 +46,14 @@ export const PROJECTS: Project[] = [
     number: "02",
     title: "Pak-Pulse",
     tags: ["Next.js", "SQLite", "News App"],
-    status: "Source only",
+    status: "Live",
     description:
-      "Delivers strictly neutral daily briefings on Pakistan politics.",
+      "Delivers strictly neutral daily briefings on Pakistan politics. Read only demo.",
+    liveUrl: "https://pak-pulse.vercel.app/",
     repoUrl: "https://github.com/HashirABD/pak-pulse",
+    coverImage: "/projects/pakpulse/cover.png",
+    secondImage: "/projects/pakpulse/second.png",
+    imageAlt: "Pak-Pulse neutral daily news briefings interface",
     colorTheme: {
       gradient:
         "radial-gradient(circle at 70% 40%, rgba(255, 255, 255, 0.05) 0%, rgba(22, 22, 25, 0.85) 45%, rgba(10, 10, 11, 0.98) 80%)",
@@ -77,7 +87,11 @@ export const PROJECTS: Project[] = [
     status: "Demo",
     description:
       "A working AI agent demo for a hospital use case. It books doctor appointments, answers questions about hospital activities and audit reports, and tells donors how to donate.",
+    liveUrl: "https://hospital-ai-agent-iota.vercel.app/",
     isDemoOnly: true,
+    coverImage: "/projects/hospital/cover.png",
+    secondImage: "/projects/hospital/second.png",
+    imageAlt: "Hospital AI agent chat demo",
     colorTheme: {
       gradient:
         "radial-gradient(circle at 60% 45%, rgba(255, 255, 255, 0.05) 0%, rgba(20, 20, 24, 0.85) 45%, rgba(10, 10, 11, 0.98) 80%)",
