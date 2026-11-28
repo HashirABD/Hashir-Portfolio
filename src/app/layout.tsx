@@ -54,21 +54,12 @@ export const metadata: Metadata = {
     description:
       "EE undergrad at UET Lahore, graduating in 2027. Building AI agents, custom websites, and embedded systems and silicon verification projects.",
     siteName: "Hashir Abdullah Portfolio",
-    images: [
-      {
-        url: "https://hashir-abdullah-portfolio.vercel.app/Hashir-Abdullah.png",
-        width: 1200,
-        height: 630,
-        alt: "Hashir Abdullah - AI Agents, Web Products & Silicon Verification",
-      },
-    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "Hashir Abdullah — AI Agents, Web Products & Silicon Verification",
     description:
       "EE undergrad at UET Lahore, graduating in 2027. Building AI agents, custom websites, and embedded systems and silicon verification projects.",
-    images: ["https://hashir-abdullah-portfolio.vercel.app/Hashir-Abdullah.png"],
   },
   icons: {
     icon: "/favicon.ico",
