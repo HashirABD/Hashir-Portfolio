@@ -24,10 +24,45 @@ export function MenuOverlay({ isOpen, onClose }: MenuOverlayProps) {
   const closeBtnRef = useRef<HTMLButtonElement>(null);
   const [copied, setCopied] = useState(false);
 
-  const copyEmail = () => {
-    navigator.clipboard.writeText(SOCIAL_LINKS.email);
+  const copyEmail = async () => {
+    let success = false;
+    if (typeof navigator !== "undefined" && navigator.clipboard && navigator.clipboard.writeText) {
+      try {
+        await navigator.clipboard.writeText(SOCIAL_LINKS.email);
+        success = true;
+      } catch {
+        // Fallback to execCommand below
+      }
+    }
+    if (!success && typeof document !== "undefined") {
+      try {
+        const textArea = document.createElement("textarea");
+        textArea.value = SOCIAL_LINKS.email;
+        textArea.style.position = "fixed";
+        textArea.style.left = "-9999px";
+        textArea.style.top = "-9999px";
+        textArea.style.opacity = "0";
+        document.body.appendChild(textArea);
+        textArea.focus();
+        textArea.select();
+        success = document.execCommand("copy");
+        document.body.removeChild(textArea);
+      } catch {
+        // Ignore fallback errors
+      }
+    }
     setCopied(true);
-    setTimeout(() => setCopied(false), 2500);
+    setTimeout(() => setCopied(false), 2000);
+  };
+
+  const handleComposeClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    if (typeof window !== "undefined" && window.matchMedia && !window.matchMedia("(pointer: coarse)").matches) {
+      e.preventDefault();
+      const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(
+        SOCIAL_LINKS.email
+      )}&su=${encodeURIComponent("Portfolio enquiry")}`;
+      window.open(gmailUrl, "_blank", "noopener,noreferrer");
+    }
   };
 
   useEffect(() => {
@@ -191,7 +226,8 @@ export function MenuOverlay({ isOpen, onClose }: MenuOverlayProps) {
                 {/* Row 2: Full email on one line, container query clamp, nowrap, display block, max-w-full */}
                 <div className="w-full min-w-0 overflow-hidden" style={{ minWidth: 0 }}>
                   <a
-                    href={`mailto:${SOCIAL_LINKS.email}`}
+                    href={`mailto:${SOCIAL_LINKS.email}?subject=${encodeURIComponent("Portfolio enquiry")}`}
+                    onClick={handleComposeClick}
                     className="font-medium text-neutral-900 hover:text-[#B8801A] transition-colors select-all leading-tight"
                     style={{
                       fontSize: "clamp(11px, 5.4cqw, 18px)",
@@ -213,7 +249,7 @@ export function MenuOverlay({ isOpen, onClose }: MenuOverlayProps) {
                   >
                     {copied ? (
                       <>
-                        <Check className="w-3.5 h-3.5 text-[#B8801A]" />
+                        <Check className="w-3.5 h-3.5 text-neutral-800" />
                         <span>Copied</span>
                       </>
                     ) : (
@@ -225,7 +261,8 @@ export function MenuOverlay({ isOpen, onClose }: MenuOverlayProps) {
                   </button>
 
                   <a
-                    href={`mailto:${SOCIAL_LINKS.email}`}
+                    href={`mailto:${SOCIAL_LINKS.email}?subject=${encodeURIComponent("Portfolio enquiry")}`}
+                    onClick={handleComposeClick}
                     className="flex items-center gap-1 px-3 py-1.5 rounded-lg bg-[#E8B04B] hover:opacity-90 text-black text-xs font-medium transition-opacity shrink-0"
                   >
                     <span>Compose</span>

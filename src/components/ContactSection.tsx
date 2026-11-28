@@ -16,10 +16,45 @@ import { SOCIAL_LINKS } from "@/types/portfolio";
 export function ContactSection() {
   const [copied, setCopied] = useState(false);
 
-  const copyEmail = () => {
-    navigator.clipboard.writeText(SOCIAL_LINKS.email);
+  const copyEmail = async () => {
+    let success = false;
+    if (typeof navigator !== "undefined" && navigator.clipboard && navigator.clipboard.writeText) {
+      try {
+        await navigator.clipboard.writeText(SOCIAL_LINKS.email);
+        success = true;
+      } catch {
+        // Fallback to execCommand below
+      }
+    }
+    if (!success && typeof document !== "undefined") {
+      try {
+        const textArea = document.createElement("textarea");
+        textArea.value = SOCIAL_LINKS.email;
+        textArea.style.position = "fixed";
+        textArea.style.left = "-9999px";
+        textArea.style.top = "-9999px";
+        textArea.style.opacity = "0";
+        document.body.appendChild(textArea);
+        textArea.focus();
+        textArea.select();
+        success = document.execCommand("copy");
+        document.body.removeChild(textArea);
+      } catch {
+        // Ignore fallback errors
+      }
+    }
     setCopied(true);
-    setTimeout(() => setCopied(false), 2500);
+    setTimeout(() => setCopied(false), 2000);
+  };
+
+  const handleComposeClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    if (typeof window !== "undefined" && window.matchMedia && !window.matchMedia("(pointer: coarse)").matches) {
+      e.preventDefault();
+      const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(
+        SOCIAL_LINKS.email
+      )}&su=${encodeURIComponent("Portfolio enquiry")}`;
+      window.open(gmailUrl, "_blank", "noopener,noreferrer");
+    }
   };
 
   return (
@@ -89,7 +124,8 @@ export function ContactSection() {
             {/* Row 2: Full email address on one line, container query clamp, nowrap, display block, max-w-full */}
             <div className="w-full min-w-0 overflow-hidden py-0.5" style={{ minWidth: 0 }}>
               <a
-                href={`mailto:${SOCIAL_LINKS.email}`}
+                href={`mailto:${SOCIAL_LINKS.email}?subject=${encodeURIComponent("Portfolio enquiry")}`}
+                onClick={handleComposeClick}
                 className="font-medium text-text hover:text-[var(--accent)] transition-colors select-all leading-snug"
                 style={{
                   fontSize: "clamp(11px, 5.4cqw, 18px)",
@@ -111,7 +147,7 @@ export function ContactSection() {
               >
                 {copied ? (
                   <>
-                    <Check className="w-3.5 h-3.5 text-[var(--accent)]" />
+                    <Check className="w-3.5 h-3.5 text-text" />
                     <span>Copied</span>
                   </>
                 ) : (
@@ -123,7 +159,8 @@ export function ContactSection() {
               </button>
 
               <a
-                href={`mailto:${SOCIAL_LINKS.email}`}
+                href={`mailto:${SOCIAL_LINKS.email}?subject=${encodeURIComponent("Portfolio enquiry")}`}
+                onClick={handleComposeClick}
                 className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[var(--accent)] hover:opacity-90 text-black text-xs font-medium transition-opacity shrink-0"
               >
                 <span>Compose</span>
