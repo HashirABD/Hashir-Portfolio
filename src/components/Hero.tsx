@@ -12,7 +12,49 @@ const ThreeHeroCanvas = dynamic(() => import("./ThreeHeroCanvas"), {
   loading: () => <CSSGradientFallback />,
 });
 
-// Lightweight CSS gradient fallback for mobile or reduced-motion
+// Check if WebGL is supported in the current environment
+function isWebGLAvailable(): boolean {
+  if (typeof window === "undefined") return false;
+  try {
+    const canvas = document.createElement("canvas");
+    return !!(
+      window.WebGLRenderingContext &&
+      (canvas.getContext("webgl2") ||
+        canvas.getContext("webgl") ||
+        canvas.getContext("experimental-webgl"))
+    );
+  } catch {
+    return false;
+  }
+}
+
+// Error boundary to gracefully catch any canvas rendering errors and show gradient fallback
+class CanvasErrorBoundary extends React.Component<
+  { fallback: React.ReactNode; children: React.ReactNode },
+  { hasError: boolean }
+> {
+  constructor(props: { fallback: React.ReactNode; children: React.ReactNode }) {
+    super(props);
+    this.state = { hasError: false };
+  }
+
+  static getDerivedStateFromError() {
+    return { hasError: true };
+  }
+
+  componentDidCatch(error: unknown) {
+    console.warn("Canvas rendering error, falling back to CSS gradient:", error);
+  }
+
+  render() {
+    if (this.state.hasError) {
+      return this.props.fallback;
+    }
+    return this.props.children;
+  }
+}
+
+// Lightweight CSS gradient fallback only when WebGL is unavailable or fails
 function CSSGradientFallback() {
   return (
     <div
@@ -27,17 +69,11 @@ function CSSGradientFallback() {
 
 export function Hero() {
   const [activeProject, setActiveProject] = useState<Project | null>(null);
-  const [shouldRender3D, setShouldRender3D] = useState(false);
+  const [webGLSupported, setWebGLSupported] = useState(true);
 
   useEffect(() => {
-    const reducedMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    ).matches;
-    const isMobile = window.innerWidth < 768;
-
-    if (!reducedMotion && !isMobile) {
-      setShouldRender3D(true);
-    }
+    // Only disable 3D canvas if WebGL is truly not supported by the device
+    setWebGLSupported(isWebGLAvailable());
   }, []);
 
   // Tapping a pill on mobile:
@@ -69,9 +105,15 @@ export function Hero() {
       id="hero"
       className="relative w-full min-h-[100svh] flex flex-col justify-between px-4 sm:px-8 lg:px-16 pt-24 sm:pt-28 pb-8 sm:pb-10 overflow-hidden select-none max-w-full"
     >
-      {/* Background layer: 3D Scene or CSS Gradient Fallback */}
+      {/* Background layer: 3D Scene rendered on all devices, gradient fallback only if WebGL fails */}
       <div className="absolute inset-0 w-full h-full overflow-hidden pointer-events-none z-0">
-        {shouldRender3D ? <ThreeHeroCanvas /> : <CSSGradientFallback />}
+        {webGLSupported ? (
+          <CanvasErrorBoundary fallback={<CSSGradientFallback />}>
+            <ThreeHeroCanvas />
+          </CanvasErrorBoundary>
+        ) : (
+          <CSSGradientFallback />
+        )}
       </div>
 
       {/* Desktop Readability: Left-to-Right gradient overlay between 3D shape and text */}
@@ -84,12 +126,12 @@ export function Hero() {
         aria-hidden="true"
       />
 
-      {/* Mobile Readability: Dark gradient overlay behind text area */}
+      {/* Mobile Readability: Dark gradient overlay behind top text and bottom pills, transparent window for the 3D knot */}
       <div
         className="absolute inset-0 z-10 pointer-events-none md:hidden w-full h-full"
         style={{
           background:
-            "linear-gradient(to bottom, rgba(10, 10, 11, 0.95) 0%, rgba(10, 10, 11, 0.82) 45%, rgba(10, 10, 11, 0.4) 100%)",
+            "linear-gradient(to bottom, rgba(10, 10, 11, 0.92) 0%, rgba(10, 10, 11, 0.8) 26%, transparent 32%, transparent 74%, rgba(10, 10, 11, 0.85) 84%, rgba(10, 10, 11, 0.96) 100%)",
         }}
         aria-hidden="true"
       />
