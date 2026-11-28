@@ -2,127 +2,135 @@
 
 import React from "react";
 import Image from "next/image";
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { SKILLS, SERVICES, WHAT_I_DO, SOCIAL_LINKS } from "@/types/portfolio";
 
 export function AboutSection() {
+  const shouldReduceMotion = useReducedMotion();
+
   return (
     <section
       id="about"
-      className="relative py-20 sm:py-28 px-5 sm:px-10 lg:px-16 max-w-7xl mx-auto overflow-hidden w-full"
+      className="relative py-20 sm:py-28 px-4 sm:px-8 max-w-7xl mx-auto overflow-hidden w-full"
     >
-      {/* Section Header */}
-      <div className="flex items-center gap-3 mb-12 sm:mb-16">
-        <span className="font-mono text-xs text-text-muted uppercase tracking-widest">
-          02 / Profile &amp; Background
-        </span>
-        <div className="h-[1px] flex-1 bg-border" />
-      </div>
-
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start w-full">
-        {/* Photo: Stacked above text on mobile, centred, max-width 320px, 4/5 ratio, rounded corners, natural colours */}
-        <div className="lg:col-span-5 flex flex-col items-center w-full lg:sticky lg:top-28">
-          <motion.div
-            initial={{ opacity: 0, scale: 0.97 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5 }}
-            className="w-full max-w-[320px] mx-auto flex flex-col items-center"
-          >
-            {/* 4/5 ratio, 24px rounded corners, natural colours, 1px neutral border, soft shadow */}
-            <div
-              className="relative w-full aspect-[4/5] overflow-hidden border border-border shadow-md bg-surface"
-              style={{ borderRadius: "24px" }}
-            >
-              <Image
-                src={SOCIAL_LINKS.photoPath}
-                alt="Hashir Abdullah - EE Undergrad, UET Lahore"
-                fill
-                priority
-                sizes="(max-width: 640px) 320px, 320px"
-                className="object-cover object-[center_top]"
-              />
-            </div>
-
-            {/* Plain text below photo: serif name and muted subtitle */}
-            <div className="mt-4 text-center">
-              <h3 className="font-serif text-xl sm:text-2xl text-text tracking-wide">
-                Hashir Abdullah
-              </h3>
-              <p className="text-xs sm:text-sm text-text-muted font-sans mt-0.5">
-                EE Undergrad, UET Lahore
-              </p>
-            </div>
-          </motion.div>
+      {/* Single Centred Column: max-w-[760px] */}
+      <div className="max-w-[760px] mx-auto w-full flex flex-col items-center gap-12 sm:gap-16">
+        {/* a. Section Label */}
+        <div className="flex items-center gap-3 w-full">
+          <span className="font-mono text-xs text-text-muted uppercase tracking-widest">
+            02 / Profile &amp; Background
+          </span>
+          <div className="h-[1px] flex-1 bg-border" />
         </div>
 
-        {/* Content: Bio, What I Do, Services & Skills */}
-        <div className="lg:col-span-7 flex flex-col gap-8 sm:gap-10 w-full min-w-0">
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.55 }}
-            className="flex flex-col gap-4 sm:gap-5"
-          >
-            <span className="text-xs font-mono uppercase tracking-widest text-text-muted">
-              About Hashir
-            </span>
-
-            <h2 className="font-serif text-2xl sm:text-4xl lg:text-5xl tracking-tight text-text leading-tight">
-              Engineering intelligence across software and silicon.
-            </h2>
-
-            <p className="text-sm sm:text-base lg:text-lg text-text-muted leading-relaxed font-sans font-light">
-              I am an EE undergrad at UET Lahore, graduating in 2027, building AI
-              agents, custom websites and embedded systems projects. I turn ideas
-              into fast, working products, from clean web apps to automation
-              workflows that save time. My electrical engineering background gives
-              me hands on experience in embedded systems and silicon
-              verification. I am open to internships, full time roles and
-              freelance projects with international clients.
-            </p>
-          </motion.div>
-
-          {/* "What I do" section: Two columns of equal size */}
-          <div className="pt-1">
-            <h3 className="text-xs font-mono uppercase tracking-widest text-text-muted mb-3 sm:mb-4">
-              What I Do
-            </h3>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4 w-full">
-              {WHAT_I_DO.map((column) => (
-                <div
-                  key={column.title}
-                  className="p-4 sm:p-5 rounded-2xl glass-panel border border-border bg-surface/40 hover:border-text-muted transition-colors"
-                >
-                  <h4 className="font-medium text-sm text-text mb-2.5 tracking-wide">
-                    {column.title}
-                  </h4>
-                  <ul className="flex flex-col gap-2">
-                    {column.items.map((item) => (
-                      <li
-                        key={item}
-                        className="text-xs sm:text-sm text-text-muted font-sans"
-                      >
-                        {item}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
-            </div>
+        {/* b. Centred Photo Block (~220px wide, 4/5 ratio, rounded corners, natural colours) */}
+        <motion.div
+          initial={shouldReduceMotion ? false : { opacity: 0, y: 18 }}
+          whileInView={shouldReduceMotion ? undefined : { opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-40px" }}
+          transition={{ duration: 0.45 }}
+          className="flex flex-col items-center text-center"
+        >
+          <div className="relative w-[220px] aspect-[4/5] overflow-hidden border border-border shadow-md bg-surface rounded-2xl">
+            <Image
+              src={SOCIAL_LINKS.photoPath}
+              alt="Hashir Abdullah - EE Undergrad, UET Lahore"
+              fill
+              priority
+              sizes="220px"
+              className="object-cover object-[center_top]"
+            />
           </div>
 
-          {/* Services row of plain chips */}
+          <div className="mt-4">
+            <h3 className="font-serif text-xl sm:text-2xl text-text tracking-wide">
+              Hashir Abdullah
+            </h3>
+            <p className="text-xs sm:text-sm text-text-muted font-sans mt-0.5">
+              EE Undergrad, UET Lahore
+            </p>
+          </div>
+        </motion.div>
+
+        {/* c. Centred Headline */}
+        <motion.div
+          initial={shouldReduceMotion ? false : { opacity: 0, y: 18 }}
+          whileInView={shouldReduceMotion ? undefined : { opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-40px" }}
+          transition={{ duration: 0.45 }}
+          className="w-full text-center"
+        >
+          <h2 className="font-serif text-3xl sm:text-4xl lg:text-[2.6rem] tracking-tight text-text leading-snug">
+            Engineering intelligence across software and silicon.
+          </h2>
+        </motion.div>
+
+        {/* d. Short Centred Paragraph (max 3 short lines) */}
+        <motion.div
+          initial={shouldReduceMotion ? false : { opacity: 0, y: 18 }}
+          whileInView={shouldReduceMotion ? undefined : { opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-40px" }}
+          transition={{ duration: 0.45 }}
+          className="w-full text-center"
+        >
+          <p className="text-base sm:text-lg text-text-muted leading-relaxed font-sans font-light max-w-2xl mx-auto">
+            I build AI agents and custom websites, and I work on embedded systems and silicon verification. I turn ideas into fast, working products. Open to internships, full time roles and freelance projects.
+          </p>
+        </motion.div>
+
+        {/* e. "What I do" Two Cards (side by side on desktop, stacked on mobile) */}
+        <motion.div
+          initial={shouldReduceMotion ? false : { opacity: 0, y: 18 }}
+          whileInView={shouldReduceMotion ? undefined : { opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-40px" }}
+          transition={{ duration: 0.45 }}
+          className="w-full"
+        >
+          <h3 className="text-xs font-mono uppercase tracking-widest text-text-muted mb-3 sm:mb-4 text-left">
+            What I Do
+          </h3>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 w-full">
+            {WHAT_I_DO.map((column) => (
+              <div
+                key={column.title}
+                className="p-5 sm:p-6 rounded-2xl glass-panel border border-border bg-surface/40 hover:border-text-muted transition-colors text-left"
+              >
+                <h4 className="font-medium text-sm text-text mb-3 tracking-wide">
+                  {column.title}
+                </h4>
+                <ul className="flex flex-col gap-2">
+                  {column.items.map((item) => (
+                    <li
+                      key={item}
+                      className="text-xs sm:text-sm text-text-muted font-sans"
+                    >
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </motion.div>
+
+        {/* f. Services Chips and Skills Chips (left-aligned within the column) */}
+        <motion.div
+          initial={shouldReduceMotion ? false : { opacity: 0, y: 18 }}
+          whileInView={shouldReduceMotion ? undefined : { opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-40px" }}
+          transition={{ duration: 0.45 }}
+          className="w-full flex flex-col gap-8 text-left"
+        >
+          {/* Services */}
           <div>
-            <h3 className="text-xs font-mono uppercase tracking-widest text-text-muted mb-2.5 sm:mb-3">
+            <h3 className="text-xs font-mono uppercase tracking-widest text-text-muted mb-3">
               Services
             </h3>
             <div className="flex flex-wrap gap-2">
               {SERVICES.map((service) => (
                 <span
                   key={service}
-                  className="px-3 py-1 sm:px-3.5 sm:py-1.5 rounded-full border border-border bg-surface/50 text-xs font-mono text-text-muted"
+                  className="px-3.5 py-1.5 rounded-full border border-border bg-surface/50 text-xs font-mono text-text-muted"
                 >
                   {service}
                 </span>
@@ -130,23 +138,23 @@ export function AboutSection() {
             </div>
           </div>
 
-          {/* Core Skills Chips */}
+          {/* Skills and technologies */}
           <div>
-            <h3 className="text-xs font-mono uppercase tracking-widest text-text-muted mb-2.5 sm:mb-3">
-              Skills &amp; Technologies
+            <h3 className="text-xs font-mono uppercase tracking-widest text-text-muted mb-3">
+              Skills and technologies
             </h3>
-            <div className="flex flex-wrap gap-1.5 sm:gap-2">
+            <div className="flex flex-wrap gap-2">
               {SKILLS.map((skill) => (
                 <span
                   key={skill}
-                  className="px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full border border-border bg-surface/40 text-xs font-medium text-text-muted hover:border-[var(--accent)] hover:text-text transition-colors"
+                  className="px-3 py-1.5 rounded-full border border-border bg-surface/40 text-xs font-medium text-text-muted hover:border-[var(--accent)] hover:text-text transition-colors"
                 >
                   {skill}
                 </span>
               ))}
             </div>
           </div>
-        </div>
+        </motion.div>
       </div>
     </section>
   );
